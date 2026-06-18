@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RRJuegos – Plataforma de Juegos Online Premium</title>
+  <meta name="description" content="RRJuegos es tu plataforma de juegos online premium. Juega gratis a cientos de juegos sin descargas: acción, puzzle, multijugador, deportes y más." />
+  <meta name="keywords" content="juegos online, juegos gratis, gaming, puzzle, acción, multijugador" />
+  <meta property="og:title" content="RRJuegos – Juegos Online Gratis" />
+  <meta property="og:description" content="La plataforma gaming premium. Juega gratis ahora." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0066ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RRJuegos" />
+</head>
+<body>
+
+  <!-- CANVAS PARTICLES -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- AUDIO -->
+  <audio id="snd-click" preload="auto">
+    <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbv4lAHjdgpNTdvIE9Hyxdm8zTt31ILzFbkrvLrXRNOD9ijsPRq3ZXQ0dpm8bOo3NfVFRshsPJnG9pYmByj8nNnnxwa2l4lM/Soo" type="audio/wav" />
+  </audio>
+  <audio id="snd-open" preload="auto">
+    <source src="data:audio/wav;base64,UklGRl9GAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTtGAACBhYqFbF1fdJivrJBhNjVgodDbv4lAHjdgpNTdvIE9Hyxdm8zTt31ILzFbkrvLrXRNOD9ijsPRq3ZXQ0dpm8bOo3NfVFRshsPJnG9pYmByj8nNnnxwa2l4lM/Soo" type="audio/wav" />
+  </audio>
+  <audio id="snd-fav" preload="auto">
+    <source src="data:audio/wav;base64,UklGRl8GAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTsGAACBhYqFbF1fdJivrJBhNjVgodDbv4lAHjdgpNTdvIE9Hyxdm8zTt31ILzFbkrvLrXRNOD9ijsPRq3ZXQ0dpm8bOo" type="audio/wav" />
+  </audio>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">RR<span class="logo-accent">Juegos</span></span>
+      </a>
+
+      <div class="nav-search">
+        <div class="search-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" id="search-input" placeholder="Buscar juegos…" autocomplete="off" />
+          <button class="search-clear" id="search-clear" aria-label="Limpiar búsqueda">×</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn" id="sound-toggle" title="Sonido" aria-label="Alternar sonido">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <a href="#favorites" class="nav-btn nav-favorites" id="nav-fav-btn" title="Favoritos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="fav-count" id="fav-count">0</span>
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobile-menu">
+      <div class="mobile-categories">
+        <button class="cat-pill active" data-cat="all">Todos</button>
+        <button class="cat-pill" data-cat="Acción">Acción</button>
+        <button class="cat-pill" data-cat="Puzzle">Puzzle</button>
+        <button class="cat-pill" data-cat="Multijugador">Multi</button>
+        <button class="cat-pill" data-cat="Deportes">Deportes</button>
+        <button class="cat-pill" data-cat="Aventura">Aventura</button>
+        <button class="cat-pill" data-cat="Arcade">Arcade</button>
+        <button class="cat-pill" data-cat="Estrategia">Estrategia</button>
+        <button class="cat-pill" data-cat="Palabras">Palabras</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ PLATAFORMA GAMING PREMIUM 2026</div>
+      <h1 class="hero-title">
+        Juega.<br/>
+        <span class="hero-title-accent">Compite.</span><br/>
+        Domina.
+      </h1>
+      <p class="hero-subtitle">Cientos de juegos online gratis. Sin descargas, sin esperas. Solo pura diversión gaming.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">
+          <span>Explorar juegos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})">
+          Ver categorías
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="24">0</span>
+          <span class="stat-label">Juegos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="8">0</span>
+          <span class="stat-label">Categorías</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="100">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Gratis</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-carousel" id="hero-carousel">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+  <!-- CATEGORIES BAR -->
+  <section class="categories-bar" id="categories-section">
+    <div class="container">
+      <div class="categories-scroll">
+        <button class="cat-pill active" data-cat="all">🎮 Todos</button>
+        <button class="cat-pill" data-cat="Acción">⚡ Acción</button>
+        <button class="cat-pill" data-cat="Puzzle">🧩 Puzzle</button>
+        <button class="cat-pill" data-cat="Multijugador">👥 Multi</button>
+        <button class="cat-pill" data-cat="Deportes">⚽ Deportes</button>
+        <button class="cat-pill" data-cat="Aventura">🗺️ Aventura</button>
+        <button class="cat-pill" data-cat="Arcade">🕹️ Arcade</button>
+        <button class="cat-pill" data-cat="Estrategia">♟️ Estrategia</button>
+        <button class="cat-pill" data-cat="Palabras">📝 Palabras</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+
+    <!-- FEATURED / POPULAR -->
+    <section class="section" id="popular">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">🔥 TOP RATED</span>
+            <h2 class="section-title">Más Populares</h2>
+          </div>
+          <button class="see-all-btn">Ver todos →</button>
+        </div>
+        <div class="games-grid" id="popular-grid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW GAMES -->
+    <section class="section section-alt" id="new-games">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">✨ RECIÉN LLEGADOS</span>
+            <h2 class="section-title">Nuevos Juegos</h2>
+          </div>
+        </div>
+        <div class="games-grid games-grid-wide" id="new-grid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL GAMES (filtered) -->
+    <section class="section" id="all-games">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow" id="all-eyebrow">🎯 CATÁLOGO</span>
+            <h2 class="section-title" id="all-title">Todos los Juegos</h2>
+          </div>
+          <span class="game-count" id="game-count"></span>
+        </div>
+        <div class="games-grid" id="all-grid">
+          <!-- Filled by JS -->
+        </div>
+        <div class="no-results" id="no-results" style="display:none">
+          <span class="no-results-icon">🔍</span>
+          <p>No se encontraron juegos</p>
+          <button onclick="resetFilters()" class="btn-primary btn-sm">Mostrar todos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="section section-alt" id="favorites">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">❤️ MIS FAVORITOS</span>
+            <h2 class="section-title">Favoritos</h2>
+          </div>
+          <button class="clear-btn" id="clear-favorites">Limpiar</button>
+        </div>
+        <div class="games-grid" id="favorites-grid">
+          <!-- Filled by JS -->
+        </div>
+        <div class="empty-state" id="favorites-empty">
+          <span class="empty-icon">💔</span>
+          <p>Aún no tienes favoritos. ¡Haz clic en el corazón de cualquier juego!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT -->
+    <section class="section" id="recent-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="section-eyebrow">🕐 HISTORIAL</span>
+            <h2 class="section-title">Jugados Recientemente</h2>
+          </div>
+          <button class="clear-btn" id="clear-recent">Limpiar</button>
+        </div>
+        <div class="games-grid games-grid-slim" id="recent-grid">
+          <!-- Filled by JS -->
+        </div>
+        <div class="empty-state" id="recent-empty">
+          <span class="empty-icon">🎮</span>
+          <p>Tu historial está vacío. ¡Empieza a jugar!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <span class="logo-icon">🎮</span>
+            <span class="logo-text">RR<span class="logo-accent">Juegos</span></span>
+          </a>
+          <p class="footer-tagline">La plataforma gaming más completa. Juega ahora, gratis, en tu navegador.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Categorías</h4>
+            <a href="#" data-cat="Acción">Acción</a>
+            <a href="#" data-cat="Puzzle">Puzzle</a>
+            <a href="#" data-cat="Multijugador">Multijugador</a>
+            <a href="#" data-cat="Deportes">Deportes</a>
+          </div>
+          <div class="footer-col">
+            <h4>Explorar</h4>
+            <a href="#popular">Populares</a>
+            <a href="#new-games">Nuevos</a>
+            <a href="#favorites">Favoritos</a>
+            <a href="#recent-section">Historial</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 RRJuegos. Hecho con ❤️ para los gamers.</p>
+        <p class="footer-note">Los juegos pertenecen a sus respectivos creadores.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- RIPPLE CONTAINER -->
+  <div id="ripple-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

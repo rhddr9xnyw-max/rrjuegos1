@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Juego – RRJuegos</title>
+  <meta name="description" id="page-desc" content="Juega gratis en RRJuegos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0066ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RRJuegos" />
+</head>
+<body class="game-page">
+
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🎮</span>
+        <span class="logo-text">RR<span class="logo-accent">Juegos</span></span>
+      </a>
+
+      <div class="nav-breadcrumb" id="nav-breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span class="breadcrumb-sep">›</span>
+        <span id="breadcrumb-name">Cargando…</span>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn" id="sound-toggle" title="Sonido" aria-label="Alternar sonido">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <a href="index.html" class="nav-btn" title="Volver al inicio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- GAME LAYOUT -->
+  <main class="game-layout" id="game-layout">
+
+    <!-- GAME PANEL -->
+    <div class="game-panel" id="game-panel">
+      <div class="game-header">
+        <div class="game-header-info">
+          <h1 class="game-name" id="game-name">Cargando…</h1>
+          <div class="game-meta">
+            <span class="game-category-badge" id="game-category-badge"></span>
+            <div class="game-rating-display" id="game-rating-display"></div>
+          </div>
+        </div>
+        <div class="game-header-actions">
+          <button class="action-btn" id="fav-btn" title="Añadir a favoritos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Favorito</span>
+          </button>
+          <button class="action-btn" id="share-btn" title="Compartir">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Compartir</span>
+          </button>
+          <button class="action-btn action-btn-primary" id="fullscreen-btn" title="Pantalla completa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <span>Pantalla completa</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="game-frame-wrapper" id="game-frame-wrapper">
+        <div class="game-loading" id="game-loading">
+          <div class="loading-spinner"></div>
+          <p>Cargando juego…</p>
+        </div>
+        <iframe
+          id="game-iframe"
+          src=""
+          frameborder="0"
+          allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          title="Juego"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="game-sidebar" id="game-sidebar">
+      <!-- GAME INFO -->
+      <div class="sidebar-card" id="game-info-card">
+        <img class="game-cover" id="game-cover" src="" alt="" loading="lazy" />
+        <div class="game-info-body">
+          <h2 class="sidebar-game-name" id="sidebar-game-name"></h2>
+          <p class="game-desc" id="game-desc"></p>
+          <div class="game-tags" id="game-tags"></div>
+        </div>
+      </div>
+
+      <!-- RELATED GAMES -->
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Juegos Relacionados
+        </h3>
+        <div class="related-list" id="related-list">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- OPEN EXTERNAL -->
+      <div class="sidebar-card sidebar-card-cta">
+        <p>¿Problemas con el juego?</p>
+        <a id="external-link" href="#" target="_blank" rel="noopener" class="btn-primary btn-full">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Abrir en nueva pestaña
+        </a>
+      </div>
+    </aside>
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+  <div id="ripple-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

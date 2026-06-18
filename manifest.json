@@ -1,0 +1,52 @@
+{
+  "name": "RRJuegos – Plataforma de Juegos Online",
+  "short_name": "RRJuegos",
+  "description": "La plataforma gaming premium. Cientos de juegos online gratis sin descargas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0066ff",
+  "lang": "es",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/hero-banner.jpg",
+      "sizes": "1400x600",
+      "type": "image/jpeg",
+      "label": "RRJuegos – Página principal"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Juegos Populares",
+      "url": "./index.html#popular",
+      "description": "Ver los juegos más populares"
+    },
+    {
+      "name": "Nuevos Juegos",
+      "url": "./index.html#new-games",
+      "description": "Ver los juegos más recientes"
+    },
+    {
+      "name": "Mis Favoritos",
+      "url": "./index.html#favorites",
+      "description": "Ver mis juegos favoritos"
+    }
+  ]
+}
